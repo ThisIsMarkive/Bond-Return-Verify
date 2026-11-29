@@ -1,0 +1,30 @@
+# 합성 입력(실제 종목·시세 아님). 실데이터 적용은 T-05.
+settle: 2026-11-27
+horizon_months: 3
+cash_rate: 0.0320          # 3개월 현금 대안(소수, ACT/365 단리)
+convention:
+  frequency: 2
+  money_market_basis: 365
+
+bonds:
+  - name: KTB3Y
+    issue_date: 2026-09-10
+    maturity: 2029-09-10
+    coupon: 0.0300
+    yield: 0.0305
+  - name: KTB10Y
+    issue_date: 2026-06-10
+    maturity: 2036-06-10
+    coupon: 0.0325
+    yield: 0.0330
+
+short: KTB3Y
+long: KTB10Y
+
+curve:                     # 잔존만기(연) → 수익률(소수), 선형 보간
+  tenors: [0.25, 1, 2, 3, 5, 10, 20]
+  rates:  [0.0320, 0.0310, 0.0305, 0.0305, 0.0315, 0.0330, 0.0325]
+
+custom_scenarios:          # 기본 세트(유지, ±25bp, 10년만 +25bp)에 추가
+  - name: 스티프닝(3Y -10, 10Y +20)
+    shocks_bp: {KTB3Y: -10, KTB10Y: 20}
